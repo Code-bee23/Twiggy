@@ -57,6 +57,26 @@ def _dish_matches_diet(diet: str, dish: Dish) -> bool:
     return check_diet_compatibility(diet, dish.veg_type, dish.jain_friendly) is None
 
 
+def _deduplicate_dishes_by_name(dishes: List[DishOut]) -> List[DishOut]:
+    """
+    Keep one representative dish per normalized name within a restaurant,
+    preferring safe_for_user=True, then higher rating, then lower price.
+    Preserves all original dish IDs in the database for direct lookup / automated tests.
+    """
+    best_by_name: dict[str, DishOut] = {}
+    for d in dishes:
+        key = " ".join(d.name.strip().lower().split())
+        existing = best_by_name.get(key)
+        if existing is None:
+            best_by_name[key] = d
+            continue
+        cur_rank = (1 if d.safe_for_user else 0, d.rating, -d.price)
+        old_rank = (1 if existing.safe_for_user else 0, existing.rating, -existing.price)
+        if cur_rank > old_rank:
+            best_by_name[key] = d
+    return list(best_by_name.values())
+
+
 def search_restaurants(
     db: Session,
     user: User | None = None,
@@ -149,7 +169,8 @@ def search_restaurants(
         if has_dish_filters and not matched:
             continue
 
-        # Sort matching dishes by rating desc, then price asc
+        # Sort matching dishes by rating desc, then price asc, and deduplicate same dish names.
+        matched = _deduplicate_dishes_by_name(matched)
         matched.sort(key=lambda x: (-x.rating, x.price))
         min_eta = min((d.delivery_eta_minutes for d in matched if d.delivery_eta_minutes is not None), default=None)
 
@@ -207,7 +228,12 @@ def get_restaurant(db: Session, restaurant_id: str, user: User | None = None) ->
     )
 
 
-def get_restaurant_menu(db: Session, restaurant_id: str, user: User | None = None) -> MenuOut:
+def get_restaurant_menu(
+    db: Session,
+    restaurant_id: str,
+    user: User | None = None,
+    unique_only: bool = False,
+) -> MenuOut:
     rest_model = db.get(Restaurant, restaurant_id.strip().upper())
     if not rest_model:
         raise HTTPException(
@@ -216,6 +242,9 @@ def get_restaurant_menu(db: Session, restaurant_id: str, user: User | None = Non
         )
     dishes = db.query(Dish).filter(Dish.restaurant_id == rest_model.id).order_by(Dish.id.asc()).all()
     serialized = [_serialize_dish(d, rest_model, user=user) for d in dishes]
+    if unique_only:
+        serialized = _deduplicate_dishes_by_name(serialized)
+        serialized.sort(key=lambda x: (not x.safe_for_user, -x.rating, x.price))
     safe_count = sum(1 for d in serialized if d.safe_for_user)
     rest_out = get_restaurant(db, rest_model.id, user=user)
     return MenuOut(

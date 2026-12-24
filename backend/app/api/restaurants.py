@@ -68,7 +68,8 @@ def read_restaurant(
 @router.get("/{restaurant_id}/menu", response_model=MenuOut)
 def read_restaurant_menu(
     restaurant_id: str,
+    unique_only: bool = Query(default=False, description="Deduplicate dishes sharing the same name within this restaurant."),
     current_user: Optional[User] = Depends(get_optional_user),
     db: Session = Depends(get_db),
 ):
-    return get_restaurant_menu(db, restaurant_id, user=current_user)
+    return get_restaurant_menu(db, restaurant_id, user=current_user, unique_only=unique_only)

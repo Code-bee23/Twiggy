@@ -30,12 +30,19 @@ def test_restaurant_search_menu_and_eta(client):
             assert d["price"] <= 300
             assert d["delivery_eta_minutes"] is not None
 
-    # Menu for R001
+    # Menu for R001 (raw preserves all 25 dataset dishes; unique_only deduplicates repeated names)
     menu = client.get("/api/restaurants/R001/menu", headers=auth_headers(token))
     assert menu.status_code == 200
     mdata = menu.json()
     assert mdata["restaurant"]["id"] == "R001"
     assert mdata["total_dishes"] == 25
+
+    menu_unique = client.get("/api/restaurants/R001/menu", params={"unique_only": True}, headers=auth_headers(token))
+    assert menu_unique.status_code == 200
+    udata = menu_unique.json()
+    unique_names = [d["name"].strip().lower() for d in udata["dishes"]]
+    assert len(unique_names) == len(set(unique_names))
+    assert udata["total_dishes"] < 25
 
     # Haversine ETA sanity
     dist = haversine_km(12.9716, 77.5946, 13.04221, 77.61355)
