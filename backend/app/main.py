@@ -73,10 +73,12 @@ app = FastAPI(
 # exact same FastAPI REST endpoints and auth dependencies cleanly.
 set_in_process_app(app)
 
+_cors_origins = settings.cors_origin_list or ["*"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list or ["*"],
-    allow_credentials=True,
+    allow_origins=_cors_origins,
+    # Bearer-token auth does not require cookies; avoid Starlette wildcard+credentials issues.
+    allow_credentials="*" not in _cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

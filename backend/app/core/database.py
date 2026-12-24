@@ -8,8 +8,15 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from app.core.config import settings
 
 
+def _normalize_database_url(url: str) -> str:
+    # Render / Railway / Heroku sometimes provide legacy postgres:// URLs rejected by SQLAlchemy 2.x.
+    if url.startswith("postgres://"):
+        return "postgresql://" + url[len("postgres://") :]
+    return url
+
+
 def _build_engine():
-    url = settings.database_url
+    url = _normalize_database_url(settings.database_url)
     connect_args = {}
     if url.startswith("sqlite"):
         connect_args = {"check_same_thread": False}

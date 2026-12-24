@@ -1,5 +1,8 @@
 # Twiggy Genie — AI-Powered Food Ordering Platform with MCP
 
+[![Deploy Backend to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Code-bee23/Twiggy)
+[![Deploy Frontend with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCode-bee23%2FTwiggy&root-directory=frontend&env=NEXT_PUBLIC_API_URL&envDescription=URL%20of%20your%20deployed%20Twiggy%20Genie%20backend%20(no%20trailing%20slash))
+
 **Twiggy Genie** is an end-to-end, production-minded AI food ordering platform combining a **FastAPI Commerce API**, an authenticated **Streamable HTTP MCP server (`/mcp`)** built with the official Python MCP SDK (v2), a multi-turn **Genie AI Agent** (Gemini / Groq native tool calling), strict **server-side safety guardrails**, a **40-intent evaluation framework**, and a modern **Next.js + Tailwind CSS** dashboard.
 
 ---
@@ -207,19 +210,34 @@ Actual measured results from `evaluations/reports/eval_report.md`:
 
 ---
 
-## 9. Deployment Guide
+## 9. One-Click Deployment
 
-- **Database**: Provision **Neon** or **Supabase** PostgreSQL and set `DATABASE_URL=postgresql://...` (with `?sslmode=require`).
-- **Backend + MCP Server (Render / Railway)**:
-  - Root directory: `backend`
-  - Build command: `pip install -r requirements.txt`
-  - Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-  - Set `JWT_SECRET_KEY`, `DATABASE_URL`, `CORS_ORIGINS`, `GEMINI_API_KEY` or `GROQ_API_KEY`, and `COMMERCE_API_BASE_URL`.
-  - Dataset auto-seeds idempotently on first boot if tables are empty.
-  - Exposes both `/api/eval/token` and authenticated `/mcp` (Streamable HTTP over HTTPS).
-- **Frontend (Vercel)**:
-  - Root directory: `frontend`
-  - Env var: `NEXT_PUBLIC_API_URL=https://<your-backend-host>`
+Push your latest changes to GitHub first (`git push origin main`), then deploy in two clicks:
+
+### A. Backend + PostgreSQL + `/mcp` (Render Blueprint — Recommended)
+[![Deploy Backend to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Code-bee23/Twiggy)
+
+Uses [render.yaml](render.yaml) to automatically provision:
+1. A free managed **PostgreSQL** database (`twiggy-genie-db`) wired to `DATABASE_URL` (auto-normalizes `postgres://` → `postgresql://`).
+2. The **FastAPI + Streamable HTTP MCP** web service (`twiggy-genie-backend`) running from the repo root so `dataset/` auto-seeds all 120 restaurants and 3,000 dishes on first boot.
+3. Auto-generated `JWT_SECRET_KEY`, Python `3.12.10`, and default working models (`gemini-3.5-flash-lite` / `openai/gpt-oss-120b`).
+
+When prompted during blueprint setup, paste your `GEMINI_API_KEY` and/or `GROQ_API_KEY`. After deploy, note your backend URL (e.g. `https://twiggy-genie-backend.onrender.com`).
+
+- Health check: `https://<backend>/health`
+- Eval token: `POST https://<backend>/api/eval/token`
+- Remote MCP endpoint: `https://<backend>/mcp`
+
+### B. Frontend (Vercel)
+[![Deploy Frontend with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCode-bee23%2FTwiggy&root-directory=frontend&env=NEXT_PUBLIC_API_URL&envDescription=URL%20of%20your%20deployed%20Twiggy%20Genie%20backend%20(no%20trailing%20slash))
+
+Uses [frontend/vercel.json](frontend/vercel.json):
+1. Set `NEXT_PUBLIC_API_URL` to your deployed backend URL (e.g. `https://twiggy-genie-backend.onrender.com`).
+2. Deploy!
+3. *(Optional security hardening)* Update `CORS_ORIGINS` in Render to your exact Vercel URL (e.g. `https://your-app.vercel.app`).
+
+### C. Alternative: Railway / Docker
+This repo includes a portable [Dockerfile](Dockerfile), [.dockerignore](.dockerignore), and [railway.json](railway.json) that bundle `backend/`, `dataset/`, and `scripts/` with `/health` checks. On Railway, simply create a new project from `Code-bee23/Twiggy`, attach a Postgres plugin (`DATABASE_URL`), and add `JWT_SECRET_KEY` + `GEMINI_API_KEY` or `GROQ_API_KEY`.
 
 ---
 
