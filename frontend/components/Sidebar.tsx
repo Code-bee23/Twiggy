@@ -61,7 +61,7 @@ export function Sidebar({
           </div>
           <div>
             <div className="font-bold text-stone-900 text-sm tracking-tight">Twiggy Genie</div>
-            <div className="text-[11px] text-stone-500">AI Food Ordering · MCP</div>
+            <div className="text-[11px] text-stone-500">AI Food Ordering </div>
           </div>
         </div>
 

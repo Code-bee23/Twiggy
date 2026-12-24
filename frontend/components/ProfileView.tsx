@@ -176,8 +176,8 @@ export function ProfileView({ user, onUpdated }: ProfileViewProps) {
 
           {saved && (
             <div className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4" /> Profile updated! Changes apply immediately to
-              all MCP tools.
+              <CheckCircle2 className="w-4 h-4" /> Profile updated! Changes appllied
+              
             </div>
           )}
 

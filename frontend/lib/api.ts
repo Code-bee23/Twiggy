@@ -142,8 +142,11 @@ export const api = {
     return apiFetch<Restaurant[]>(`/api/restaurants?${qs.toString()}`);
   },
 
-  getMenu(restaurantId: string) {
-    return apiFetch<MenuResponse>(`/api/restaurants/${encodeURIComponent(restaurantId)}/menu`);
+  getMenu(restaurantId: string, uniqueOnly = true) {
+    const qs = uniqueOnly ? "?unique_only=true" : "";
+    return apiFetch<MenuResponse>(
+      `/api/restaurants/${encodeURIComponent(restaurantId)}/menu${qs}`
+    );
   },
 
   getCart() {

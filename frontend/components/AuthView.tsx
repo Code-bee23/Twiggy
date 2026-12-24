@@ -81,8 +81,8 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
               Order food safely with natural language & MCP.
             </h1>
             <p className="mt-4 text-orange-100 text-sm md:text-base leading-relaxed">
-              Every dish recommendation, cart check, allergen guardrail, and order confirmation
-              flows through the authenticated Twiggy MCP Server and Commerce API.
+              Every dish recommendation, cart check and order confirmation
+              flows through the authenticated Twiggy 
             </p>
           </div>
 
@@ -97,14 +97,9 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
               <div className="p-2 rounded-xl bg-white/15">
                 <ShieldCheck className="w-4 h-4" />
               </div>
-              <span>Hard server-side allergen, Jain, veg &amp; budget guardrails</span>
+              <span>Hard server-side allergen, Jain, veg &amp; budget friendly</span>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-white/15">
-                <Flame className="w-4 h-4" />
-              </div>
-              <span>8 authenticated Streamable HTTP MCP tools at <code>/mcp</code></span>
-            </div>
+            
           </div>
         </div>
 
@@ -265,12 +260,7 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
               </>
             )}
 
-            {mode === "guest" && (
-              <p className="text-xs text-stone-500 bg-orange-50/70 border border-orange-200/70 rounded-xl p-2.5">
-                Creates an isolated user via <code>POST /api/eval/token</code> and authenticates
-                against the real backend &amp; MCP server.
-              </p>
-            )}
+            
 
             {error && (
               <div className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3">
