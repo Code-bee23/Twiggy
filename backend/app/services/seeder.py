@@ -26,6 +26,10 @@ def ensure_dataset_extracted(dataset_dir: Path, zip_path: Path | None = None) ->
         project_root / "twiggy_genie_v1.zip",
         dataset_dir / "twiggy_genie_v1.zip",
     ])
+    # Also support timestamp-prefixed uploads such as 1797832421911-twiggy_genie_v1.zip
+    for base in (project_root, dataset_dir):
+        if base.exists():
+            candidate_zips.extend(sorted(base.glob("*twiggy_genie_v1*.zip")))
     for zp in candidate_zips:
         if zp and zp.exists():
             dataset_dir.mkdir(parents=True, exist_ok=True)

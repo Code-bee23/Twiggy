@@ -17,6 +17,8 @@ os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB_PATH.as_posix()}"
 os.environ["JWT_SECRET_KEY"] = "test-secret-key-for-pytest-only-123456"
 os.environ["ORDER_STAGE_SECONDS"] = "30"
 os.environ["ALLOW_DETERMINISTIC_FALLBACK"] = "true"
+os.environ["GEMINI_API_KEY"] = ""
+os.environ["GROQ_API_KEY"] = ""
 
 from app.core.database import SessionLocal, init_db
 from app.main import app
