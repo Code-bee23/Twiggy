@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Twiggy Genie local artifacts
+node_modules/
+.next/
+out/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+.env.local
+backend/.venv/
