@@ -1,5 +1,7 @@
 # Twiggy Genie — AI-Powered Food Ordering Platform with MCP
 
+Live Demo: https://twiggy-1.vercel.app/
+
 [![Deploy Backend to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Code-bee23/Twiggy)
 [![Deploy Frontend with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCode-bee23%2FTwiggy&root-directory=frontend&env=NEXT_PUBLIC_API_URL&envDescription=URL%20of%20your%20deployed%20Twiggy%20Genie%20backend%20(no%20trailing%20slash))
 
