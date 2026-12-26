@@ -1,5 +1,22 @@
 # Twiggy Genie — AI-Powered Food Ordering Platform with MCP
 
+## 🎥 Project Walkthrough
+
+Watch the complete demonstration of **Twiggy Genie**, an AI-powered food ordering platform built using MCP and AI agents.
+
+### Video Demo
+
+https://youtu.be/-0viclv86Mk
+
+### What the Demo Covers
+- System architecture and project overview
+- User registration and food preferences
+- Restaurant and menu discovery
+- MCP server and tool integration
+- AI-powered food ordering workflow
+- Safety checks and order confirmation
+---
+
 Live Demo: https://twiggy-1.vercel.app/
 
 [![Deploy Backend to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Code-bee23/Twiggy)
